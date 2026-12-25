@@ -25,7 +25,10 @@ jobs:
 
       - name: Unzip Android project
         run: unzip -o AmgadSamirAndroid.zip
-
+      - name: Fix Gradle Version Catalog references
+        run: |
+          sed -i 's/viewmodel-compose/viewmodel.compose/g; s/ui-graphics/ui.graphics/g; s/ui-tooling-preview/ui.tooling.preview/g' AmgadSamirAndroid/app/build.gradle.kts
+          
       - name: Build Debug APK
         working-directory: AmgadSamirAndroid
         run: gradle assembleDebug --stacktrace
